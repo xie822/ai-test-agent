@@ -1,0 +1,29 @@
+[
+  {
+    "time": "2026-12-02 19:54:57",
+    "mode": "mock",
+    "total": 18,
+    "passed": 16,
+    "pass_rate": 88.9,
+    "coverage": 100.0,
+    "defects": 1
+  },
+  {
+    "time": "2026-12-02 19:57:05",
+    "mode": "mock",
+    "total": 18,
+    "passed": 16,
+    "pass_rate": 88.9,
+    "coverage": 100.0,
+    "defects": 1
+  },
+  {
+    "time": "2026-12-02 20:02:18",
+    "mode": "mock",
+    "total": 18,
+    "passed": 16,
+    "pass_rate": 88.9,
+    "coverage": 100.0,
+    "defects": 1
+  }
+]

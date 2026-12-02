@@ -1,0 +1,328 @@
+[
+  {
+    "id": "TC_001",
+    "title": "正常下单-微信支付",
+    "priority": "P0",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": "ok"
+  },
+  {
+    "id": "TC_002",
+    "title": "正常下单-支付宝支付",
+    "priority": "P0",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "alipay"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": "ok"
+  },
+  {
+    "id": "TC_003",
+    "title": "正常下单-带合法优惠券",
+    "priority": "P0",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "wechat",
+      "coupon_code": "SAVE100"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": "ok"
+  },
+  {
+    "id": "TC_004",
+    "title": "缺少Authorization头(未登录)",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": "auth"
+  },
+  {
+    "id": "TC_005",
+    "title": "Token非法-非tk_开头",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "bad_token",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": "auth"
+  },
+  {
+    "id": "TC_006",
+    "title": "product_id边界-下边界值1",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 1,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_007",
+    "title": "product_id边界-上边界值999",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 999,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_008",
+    "title": "product_id边界外-下越界0",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 0,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_009",
+    "title": "product_id边界外-上越界1000",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 1000,
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_010",
+    "title": "product_id类型错误-传字符串",
+    "priority": "P2",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": "abc",
+      "quantity": 2,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_011",
+    "title": "quantity边界-下边界值1",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 1,
+      "pay_type": "wechat"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_012",
+    "title": "quantity边界-上边界值99",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 99,
+      "pay_type": "wechat"
+    },
+    "expect_code": 0,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_013",
+    "title": "quantity边界外-下越界0",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 0,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_014",
+    "title": "quantity边界外-上越界100(校验PRD上限99)",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 100,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_015",
+    "title": "quantity类型错误-传小数",
+    "priority": "P2",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 1.5,
+      "pay_type": "wechat"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_016",
+    "title": "pay_type非法枚举值",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "bank"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_017",
+    "title": "coupon_code格式非法-SAVE99(两位数字)",
+    "priority": "P1",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "wechat",
+      "coupon_code": "SAVE99"
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  },
+  {
+    "id": "TC_018",
+    "title": "coupon_code传空字符串",
+    "priority": "P2",
+    "method": "POST",
+    "path": "/api/order",
+    "headers": {
+      "Authorization": "tk_test_001",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "product_id": 5,
+      "quantity": 2,
+      "pay_type": "wechat",
+      "coupon_code": ""
+    },
+    "expect_code": 1,
+    "expect_msg_contains": ""
+  }
+]

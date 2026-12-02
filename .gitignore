@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# pytest / allure 本地产物（CI 中会作为 artifact 上传）
+reports/allure-results/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
