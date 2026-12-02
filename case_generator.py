@@ -48,27 +48,24 @@ def generate_cases_api(llm, spec):
 
 
 # ---------------- Mock 模式（离线确定性生成器） ----------------
-def _case(title, priority, headers, params, expect_code, expect_msg=""):
+def _case(title, priority, headers, params, expect_code, expect_msg="", method="POST", path="/api/order"):
     return {
         "id": None, "title": title, "priority": priority,
-        "method": spec_get["method"], "path": spec_get["path"],
+        "method": method, "path": path,
         "headers": headers, "params": params,
         "expect_code": expect_code, "expect_msg_contains": expect_msg,
     }
 
 
-spec_get = {"method": "POST", "path": "/api/order"}
-
-
 def generate_cases_mock(spec):
-    """按等价类+边界值规则确定性生成，覆盖 PRD 金标准清单的全部 22 个测试点。"""
-    body = spec["body"]
+    """按等价类+边界值规则确定性生成，覆盖 PRD 金标准清单的全部测试点。"""
     cases = []
     H = {"Authorization": VALID_TOKEN, "Content-Type": "application/json"}
     base = {"product_id": 5, "quantity": 2, "pay_type": "wechat"}
+    method, path = spec["method"], spec["path"]
 
     def add(title, priority, params, expect_code, headers=None, expect_msg=""):
-        cases.append(_case(title, priority, headers or H, params, expect_code, expect_msg))
+        cases.append(_case(title, priority, headers or H, params, expect_code, expect_msg, method, path))
 
     # --- 正向场景 P0 ---
     add("正常下单-微信支付", "P0", {**base}, 0, expect_msg="ok")

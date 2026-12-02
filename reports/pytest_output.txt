@@ -26,87 +26,87 @@ tests/test_api_order.py::test_tc_017_coupon_code_save99 PASSED           [ 94%]
 tests/test_api_order.py::test_tc_018_coupon_code FAILED                  [100%]
 
 ================================== FAILURES ===================================
-E   AssertionError: [TC_014] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD13422329'}}
+E   AssertionError: [TC_014] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD35088257'}}
     assert 0 == 1
-     +  where 0 = <built-in method get of dict object at 0x000001F8EA805300>('code')
-     +    where <built-in method get of dict object at 0x000001F8EA805300> = {'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD13422329'}}.get
-C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:372: AssertionError: [TC_014] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD13422329'}}
-E   AssertionError: [TC_018] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD21269507'}}
+     +  where 0 = <built-in method get of dict object at 0x000002EEAC6093C0>('code')
+     +    where <built-in method get of dict object at 0x000002EEAC6093C0> = {'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD35088257'}}.get
+C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:370: AssertionError: [TC_014] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD35088257'}}
+E   AssertionError: [TC_018] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD42205082'}}
     assert 0 == 1
-     +  where 0 = <built-in method get of dict object at 0x000001F8EA75C400>('code')
-     +    where <built-in method get of dict object at 0x000001F8EA75C400> = {'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD21269507'}}.get
-C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:472: AssertionError: [TC_018] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD21269507'}}
+     +  where 0 = <built-in method get of dict object at 0x000002EEAC6ADD80>('code')
+     +    where <built-in method get of dict object at 0x000002EEAC6ADD80> = {'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD42205082'}}.get
+C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:470: AssertionError: [TC_018] 业务code错误: 期望1, 实际0, 响应={'code': 0, 'msg': 'ok', 'data': {'order_id': 'ORD42205082'}}
 ============================== warnings summary ===============================
-tests\test_api_order.py:22
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.p0 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:20
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.p0 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p0
 
-tests\test_api_order.py:48
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:48: PytestUnknownMarkWarning: Unknown pytest.mark.p0 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:46
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:46: PytestUnknownMarkWarning: Unknown pytest.mark.p0 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p0
 
-tests\test_api_order.py:74
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:74: PytestUnknownMarkWarning: Unknown pytest.mark.p0 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:72
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:72: PytestUnknownMarkWarning: Unknown pytest.mark.p0 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p0
 
-tests\test_api_order.py:100
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:100: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:98
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:125
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:125: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:123
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:123: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:150
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:150: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:148
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:148: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:176
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:174
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:174: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:202
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:202: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:200
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:200: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:227
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:227: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:225
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:225: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:252
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:252: PytestUnknownMarkWarning: Unknown pytest.mark.p2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:250
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:250: PytestUnknownMarkWarning: Unknown pytest.mark.p2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p2
 
-tests\test_api_order.py:277
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:277: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:275
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:275: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:303
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:303: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:301
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:301: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:329
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:329: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:327
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:327: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:354
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:354: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:352
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:352: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:379
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:379: PytestUnknownMarkWarning: Unknown pytest.mark.p2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:377
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:377: PytestUnknownMarkWarning: Unknown pytest.mark.p2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p2
 
-tests\test_api_order.py:404
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:404: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:402
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:402: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:429
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:429: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:427
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:427: PytestUnknownMarkWarning: Unknown pytest.mark.p1 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p1
 
-tests\test_api_order.py:454
-  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:454: PytestUnknownMarkWarning: Unknown pytest.mark.p2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+tests\test_api_order.py:452
+  C:\Users\32839\WorkBuddy\2026-12-02-19-19-40\ai-test-agent\tests\test_api_order.py:452: PytestUnknownMarkWarning: Unknown pytest.mark.p2 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.p2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -114,4 +114,4 @@ tests\test_api_order.py:454
 =========================== short test summary info ===========================
 FAILED tests/test_api_order.py::test_tc_014_quantity_100_prd_99 - AssertionEr...
 FAILED tests/test_api_order.py::test_tc_018_coupon_code - AssertionError: [TC...
-================== 2 failed, 16 passed, 18 warnings in 0.50s ==================
+================== 2 failed, 16 passed, 18 warnings in 0.70s ==================

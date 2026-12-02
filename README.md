@@ -1,5 +1,7 @@
 # ai-test-agent · AI 接口测试用例生成智能体
 
+![CI](https://github.com/xie822/ai-test-agent/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/Python-3.8%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+
 > 基于大模型的接口自动化测试工具：输入 PRD 接口文档，自动生成测试用例 → 自动生成 pytest 脚本 → 自动执行 → AI 根因分析失败用例 → 用例质量评测闭环。
 >
 > 支持 OpenAI 兼容协议的任意大模型（DeepSeek / 通义千问 / Kimi / GPT 等），未配置 API Key 时自动降级为离线确定性生成模式，**零依赖可运行**。
@@ -15,11 +17,13 @@ python main.py
 
 ```
 [ai-test-agent] 运行模式: 离线Mock(未配置OPENAI_API_KEY)
-[1/5] AI 生成测试用例: 18 条 -> generated/cases.json
-[2/5] 自动生成 pytest 脚本: tests/test_api_order.py (18 个测试函数)
-[3/5] 自动化执行完成: 通过 16 / 失败 2 (共18) -> reports/pytest_output.txt
-[4/5] AI 根因分析: 定位服务端缺陷 2 个 -> reports/failure_analysis.md
-[5/5] 用例质量评测: 金标准覆盖率 100.0% (18/18) -> reports/eval_report.md
+[1/7] AI 生成测试用例: 18 条 -> generated/cases.json
+[2/7] 自动生成 pytest 脚本: tests/test_api_order.py (18 个测试函数)
+[3/7] 自动化执行完成: 通过 16 / 失败 2 (共18) -> reports/pytest_output.txt
+[4/7] AI 根因分析: 定位服务端缺陷 1 个 + 需求语义歧义 1 处 -> reports/failure_analysis.md
+[5/7] 用例质量评测: 金标准覆盖率 100.0% (18/18) -> reports/eval_report.md
+[6/7] 汇总报告: reports/summary.md (通过率 88.9%)
+[7/7] 历史趋势: 已累计 N 次运行记录 -> reports/history.json
 ```
 
 接入真实大模型（任选其一，OpenAI 兼容协议）：
@@ -60,7 +64,7 @@ generated/cases.json (标准化用例: 优先级/入参/期望结果)
 1. **测试从"验证功能"到"验证能力"的落地**：AI 不是噱头，而是嵌进测试流程的每个环节——用例生成、脚本生成、失败归因、质量评测。
 2. **结构化 Prompt 工程**：角色设定（10年QA）+ 方法论约束（等价类/边界值/错误推测）+ 严格 JSON 输出格式 + Few-shot 示例，保证产出用例可直接机读、可执行。
 3. **评测闭环 + 历史趋势**：用"人工评审确认的金标准测试点清单"度量 AI 用例覆盖率，每次运行记录通过率/覆盖率/缺陷数到 `reports/history.json`，Prompt 或模型变更后可回归评测并观察质量趋势。
-4. **真实缺陷捕获能力**：AI 生成的边界值用例（quantity=100）在被测服务中发现了 off-by-one 校验漏洞，并自动输出含修复建议的缺陷分析，可直接提单。
+4. **真实缺陷捕获能力**：AI 生成的边界值用例（quantity=100）在被测服务中发现了 off-by-one 校验漏洞（真实服务端缺陷 1 个），另识别出 1 处需求语义歧义（空优惠券码），并自动输出含修复建议的分析报告，可直接提单。
 5. **工程化设计**：
    - 断言四层递进：HTTP状态码 → 业务code → 关键msg → 响应Schema字段；
    - Allure 报告集成（严重级别标记 + 请求/响应附件，未安装时自动降级不影响执行）；
@@ -96,13 +100,13 @@ allure serve reports/allure-results
 
 ## 简历写法（项目经历）
 
-> **AI 接口测试用例生成智能体（个人项目 / GitHub 开源）**  2026.XX – 至今
-> 技术栈：Python、Pytest、Requests、大模型API(OpenAI兼容)、Prompt工程、JUnitXML
+> **AI 接口测试用例生成智能体（个人项目 / GitHub 开源）**  2026.12 – 至今
+> GitHub：github.com/xie822/ai-test-agent ｜ 技术栈：Python、Pytest、Requests、大模型API(OpenAI兼容)、Prompt工程、JUnitXML
 >
 > - 独立设计并实现基于大模型的接口测试工具链：输入 PRD 接口文档，经结构化 Prompt（角色+方法论约束+Few-shot+JSON输出格式）自动生成测试用例，并自动渲染为 pytest+requests 可执行脚本，实现"文档→用例→脚本→执行→分析"全链路自动化；
 > - 构建失败用例 AI 根因分析模块，将入参/期望/实际结果交由大模型归因（服务端缺陷/脚本问题/环境问题三级分类），自动生成含修复建议的缺陷报告；
 > - 设计用例质量评测闭环：以人工金标准测试点清单为基准度量 AI 用例覆盖率（实测 100%），支持模型/Prompt 变更后回归评测；
-> - 项目在被测商城下单接口实测中，AI 边界值用例发现服务端参数校验 off-by-one 缺陷 2 个，分析报告可直接用于提单。
+> - 项目在被测商城下单接口实测中，AI 边界值用例发现服务端参数校验 off-by-one 缺陷 1 个，并识别 1 处需求语义歧义，分析报告可直接用于提单。
 
 ## 面试常见追问 & 参考回答
 

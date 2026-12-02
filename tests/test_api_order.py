@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 本文件由 ai-test-agent 自动生成，请勿手工修改。
-生成时间: 2026-12-02 20:02:15
+生成时间: 2026-12-02 23:51:42
 用例总数: 18
 """
 import json
@@ -16,8 +16,6 @@ except ImportError:
 
 BASE_URL = "http://127.0.0.1:8765"
 TIMEOUT = 10
-
-SEVERITY_MAP = {"P0": "blocker", "P1": "critical", "P2": "normal"}
 
 @pytest.mark.p0
 def test_tc_001_():

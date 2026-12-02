@@ -11,3 +11,6 @@ reports/allure-results/
 # IDE
 .idea/
 .vscode/
+
+# 本地上传指南(非项目文件, 不进仓库)
+GITHUB_UPLOAD.md

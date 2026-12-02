@@ -25,5 +25,23 @@
     "pass_rate": 88.9,
     "coverage": 100.0,
     "defects": 1
+  },
+  {
+    "time": "2026-12-02 23:42:23",
+    "mode": "mock",
+    "total": 18,
+    "passed": 16,
+    "pass_rate": 88.9,
+    "coverage": 100.0,
+    "defects": 1
+  },
+  {
+    "time": "2026-12-02 23:51:45",
+    "mode": "mock",
+    "total": 18,
+    "passed": 16,
+    "pass_rate": 88.9,
+    "coverage": 100.0,
+    "defects": 1
   }
 ]

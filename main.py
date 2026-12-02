@@ -67,7 +67,7 @@ def main():
     cases = generate_cases_api(llm, spec) if llm.mode == "api" else generate_cases_mock(spec)
     with open(os.path.join(ROOT, "generated", "cases.json"), "w", encoding="utf-8") as f:
         json.dump(cases, f, ensure_ascii=False, indent=2)
-    print("[1/5] AI 生成测试用例: %d 条 -> generated/cases.json" % len(cases))
+    print("[1/7] AI 生成测试用例: %d 条 -> generated/cases.json" % len(cases))
 
     # [2] 生成 pytest 脚本（正向用例附带响应Schema字段断言）
     code = generate_pytest(
@@ -78,7 +78,7 @@ def main():
     test_file = os.path.join(ROOT, "tests", "test_api_order.py")
     with open(test_file, "w", encoding="utf-8") as f:
         f.write(code)
-    print("[2/5] 自动生成 pytest 脚本: tests/test_api_order.py (%d 个测试函数)" % len(cases))
+    print("[2/7] 自动生成 pytest 脚本: tests/test_api_order.py (%d 个测试函数)" % len(cases))
 
     # [3] 启动被测服务并执行（junitxml 用于逐条解析结果）
     start_mock_server()
@@ -116,19 +116,19 @@ def main():
     if matched == 0:
         raise RuntimeError("pytest 未产出任何匹配的用例结果（可能脚本生成或收集失败），"
                            "请查看 reports/pytest_output.txt")
-    print("[3/5] 自动化执行完成: 通过 %d / 失败 %d (共%d) -> reports/pytest_output.txt" % (len(passed), len(failed), len(cases)))
+    print("[3/7] 自动化执行完成: 通过 %d / 失败 %d (共%d) -> reports/pytest_output.txt" % (len(passed), len(failed), len(cases)))
 
     # [4] AI 失败根因分析
     report, bug_count = analyze(cases, failed, llm if llm.mode == "api" else None)
     with open(os.path.join(ROOT, "reports", "failure_analysis.md"), "w", encoding="utf-8") as f:
         f.write(report)
-    print("[4/5] AI 根因分析: 定位服务端缺陷 %d 个 -> reports/failure_analysis.md" % bug_count)
+    print("[4/7] AI 根因分析: 定位服务端缺陷 %d 个 -> reports/failure_analysis.md" % bug_count)
 
     # [5] 用例质量评测
     metrics = evaluate(cases, golden)
     with open(os.path.join(ROOT, "reports", "eval_report.md"), "w", encoding="utf-8") as f:
         f.write(render_report(metrics, len(cases)))
-    print("[5/5] 用例质量评测: 金标准覆盖率 %s%% (%d/%d) -> reports/eval_report.md"
+    print("[5/7] 用例质量评测: 金标准覆盖率 %s%% (%d/%d) -> reports/eval_report.md"
           % (metrics["coverage_rate"], metrics["covered"], metrics["golden_total"]))
 
     # [6] 汇总测试报告（执行统计 + 缺陷清单 + 评测结果 + 历史趋势，一份可直接提交的交付物）
@@ -172,7 +172,7 @@ def main():
                 "- 用例质量评测：`reports/eval_report.md`", ""]
     with open(os.path.join(ROOT, "reports", "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(summary))
-    print("[6/6] 汇总报告: reports/summary.md (通过率 %s%%)" % pass_rate)
+    print("[6/7] 汇总报告: reports/summary.md (通过率 %s%%)" % pass_rate)
 
     # [7] 历史评测趋势：本次运行记录追加（history 已在步骤6读取）
     history.append({

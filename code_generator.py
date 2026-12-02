@@ -25,8 +25,6 @@ except ImportError:
 BASE_URL = "http://127.0.0.1:8765"
 TIMEOUT = 10
 
-SEVERITY_MAP = {{"P0": "blocker", "P1": "critical", "P2": "normal"}}
-
 {test_functions}
 '''
 
