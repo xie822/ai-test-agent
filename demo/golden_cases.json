@@ -1,0 +1,113 @@
+{
+  "_说明": "人工评审确认的结构化金标准。每个测试点定义三要素：标题关键词 + 入参校验 + 期望业务码。评测时用例必须同时满足三者才算真正覆盖，避免'标题写对但参数错误'被误判为覆盖。",
+  "points": [
+    {
+      "id": "G01", "title": "正常下单-微信支付",
+      "title_keywords": ["微信"],
+      "expect_code": 0,
+      "param_rules": {"pay_type": {"op": "eq", "value": "wechat"}}
+    },
+    {
+      "id": "G02", "title": "正常下单-支付宝支付",
+      "title_keywords": ["支付宝"],
+      "expect_code": 0,
+      "param_rules": {"pay_type": {"op": "eq", "value": "alipay"}}
+    },
+    {
+      "id": "G03", "title": "正常下单-带优惠券",
+      "title_keywords": ["优惠券"],
+      "expect_code": 0,
+      "param_rules": {"coupon_code": {"op": "regex", "value": "^SAVE\\d{3}$"}}
+    },
+    {
+      "id": "G04", "title": "缺少Authorization头",
+      "title_keywords": ["缺少authorization", "未登录"],
+      "expect_code": 1,
+      "header_rules": {"Authorization": {"op": "missing"}}
+    },
+    {
+      "id": "G05", "title": "Token非法-非tk_开头",
+      "title_keywords": ["token非法", "非tk_"],
+      "expect_code": 1,
+      "header_rules": {"Authorization": {"op": "neq_prefix", "value": "tk_"}}
+    },
+    {
+      "id": "G06", "title": "product_id边界0(下越界)",
+      "title_keywords": ["下越界0", "值0"],
+      "expect_code": 1,
+      "param_rules": {"product_id": {"op": "eq", "value": 0}}
+    },
+    {
+      "id": "G07", "title": "product_id边界1(下边界)",
+      "title_keywords": ["下边界值1"],
+      "expect_code": 0,
+      "param_rules": {"product_id": {"op": "eq", "value": 1}}
+    },
+    {
+      "id": "G08", "title": "product_id边界999(上边界)",
+      "title_keywords": ["上边界值999"],
+      "expect_code": 0,
+      "param_rules": {"product_id": {"op": "eq", "value": 999}}
+    },
+    {
+      "id": "G09", "title": "product_id边界1000(上越界)",
+      "title_keywords": ["上越界1000"],
+      "expect_code": 1,
+      "param_rules": {"product_id": {"op": "eq", "value": 1000}}
+    },
+    {
+      "id": "G10", "title": "product_id非整数(传字符串)",
+      "title_keywords": ["传字符串"],
+      "expect_code": 1,
+      "param_rules": {"product_id": {"op": "type", "value": "str"}}
+    },
+    {
+      "id": "G11", "title": "quantity边界0(下越界)",
+      "title_keywords": ["下越界0"],
+      "expect_code": 1,
+      "param_rules": {"quantity": {"op": "eq", "value": 0}}
+    },
+    {
+      "id": "G12", "title": "quantity边界1(下边界)",
+      "title_keywords": ["下边界值1"],
+      "expect_code": 0,
+      "param_rules": {"quantity": {"op": "eq", "value": 1}}
+    },
+    {
+      "id": "G13", "title": "quantity边界99(上边界)",
+      "title_keywords": ["上边界值99"],
+      "expect_code": 0,
+      "param_rules": {"quantity": {"op": "eq", "value": 99}}
+    },
+    {
+      "id": "G14", "title": "quantity边界100(上越界)",
+      "title_keywords": ["上越界100"],
+      "expect_code": 1,
+      "param_rules": {"quantity": {"op": "eq", "value": 100}}
+    },
+    {
+      "id": "G15", "title": "quantity非整数(传小数)",
+      "title_keywords": ["传小数"],
+      "expect_code": 1,
+      "param_rules": {"quantity": {"op": "type", "value": "float"}}
+    },
+    {
+      "id": "G16", "title": "pay_type非法枚举",
+      "title_keywords": ["非法枚举"],
+      "expect_code": 1,
+      "param_rules": {"pay_type": {"op": "nin", "value": ["wechat", "alipay"]}}
+    },
+    {
+      "id": "G17", "title": "coupon_code非法格式",
+      "title_keywords": ["格式非法", "非法格式"],
+      "expect_code": 1,
+      "param_rules": {"coupon_code": {"op": "not_regex", "value": "^SAVE\\d{3}$"}}
+    },
+    {
+      "id": "G18", "title": "coupon_code传空字符串",
+      "title_keywords": ["传空字符串", "传空"],
+      "expect_code": 1,
+      "param_rules": {"coupon_code": {"op": "eq", "value": ""}}
+    }
+  ]
+}

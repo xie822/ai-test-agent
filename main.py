@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from case_generator import generate_cases_api, generate_cases_mock, parse_spec
 from code_generator import _func_name, generate_pytest
-from evaluate import evaluate, render_report
+from evaluate import evaluate, render_report, load_golden
 from failure_analyzer import analyze
 from llm_client import LLMClient
 
@@ -124,12 +124,13 @@ def main():
         f.write(report)
     print("[4/7] AI 根因分析: 定位服务端缺陷 %d 个 -> reports/failure_analysis.md" % bug_count)
 
-    # [5] 用例质量评测
+    # [5] 用例质量评测（三维度：标题 + 入参 + 期望码）
+    golden = load_golden(os.path.join(ROOT, "demo", "golden_cases.json"))
     metrics = evaluate(cases, golden)
     with open(os.path.join(ROOT, "reports", "eval_report.md"), "w", encoding="utf-8") as f:
         f.write(render_report(metrics, len(cases)))
-    print("[5/7] 用例质量评测: 金标准覆盖率 %s%% (%d/%d) -> reports/eval_report.md"
-          % (metrics["coverage_rate"], metrics["covered"], metrics["golden_total"]))
+    print("[5/7] 严格评测: 覆盖率 %s%% (%d/%d)，伪覆盖 %d 条 -> reports/eval_report.md"
+          % (metrics["coverage_rate"], metrics["covered"], metrics["golden_total"], len(metrics["title_only"])))
 
     # [6] 汇总测试报告（执行统计 + 缺陷清单 + 评测结果 + 历史趋势，一份可直接提交的交付物）
     pass_rate = round(len(passed) / len(cases) * 100, 1)
@@ -192,7 +193,9 @@ def main():
     print("定位服务端缺陷    : %d 个" % bug_count)
     print("金标准测试点覆盖率: %s%%" % metrics["coverage_rate"])
     if metrics["missing"]:
-        print("未覆盖测试点      : %s" % "、".join(metrics["missing"]))
+        print("未覆盖测试点      : %s" % "、".join(x["title"] for x in metrics["missing"]))
+    if metrics["title_only"]:
+        print("伪覆盖用例        : %d 条（标题对但入参/期望错）" % len(metrics["title_only"]))
 
 
 if __name__ == "__main__":

@@ -1,86 +1,154 @@
 """evaluate.py
-AI 生成用例的质量评测：
-将 AI 产出用例与"人工评审确认的金标准测试点清单"对比，计算：
-- 测试点覆盖率（金标准被覆盖的比例）
-- 冗余用例数（AI 生成但金标准之外的多余/重复用例）
+AI 生成用例的质量评测（三维度严格评测）：
+将 AI 产出用例与"人工评审确认的结构化金标准"对比，一个测试点只有在
+【标题命中】+【入参符合规则】+【期望业务码正确】三者同时满足时才算真正覆盖。
+
+相比旧版"只看标题关键词"的评测，新版能抓出"标题写对但入参/期望是错的"这类
+伪覆盖用例——这正是评测 AI 生成用例质量时最容易被忽略的陷阱。
+
+支持的操作符(op)：eq / neq / regex / not_regex / type / nin / missing / neq_prefix
 输出 reports/eval_report.md —— 这是"评测闭环"，面试可重点讲。
 """
 import json
+import os
 import re
 
-# 金标准测试点 -> 识别关键词（命中任一关键词即视为覆盖该测试点）
-GOLDEN_KEYWORDS = {
-    "正常下单-微信支付": ["微信"],
-    "正常下单-支付宝支付": ["支付宝"],
-    "正常下单-带优惠券": ["优惠券"],
-    "缺少Authorization": ["缺少authorization", "未登录"],
-    "Token非法-非tk_开头": ["token非法", "非tk_"],
-    "product_id边界0": ["下越界0", "值0"],
-    "product_id边界1": ["下边界值1"],
-    "product_id边界999": ["上边界值999"],
-    "product_id边界1000": ["上越界1000"],
-    "product_id非整数": ["传字符串"],
-    "quantity边界0": ["下越界0"],
-    "quantity边界1": ["下边界值1"],
-    "quantity边界99": ["上边界值99"],
-    "quantity边界100": ["上越界100"],
-    "quantity非整数": ["传小数"],
-    "pay_type非法枚举": ["非法枚举"],
-    "coupon_code非法格式": ["格式非法", "非法格式"],
-    "coupon_code传空字符串": ["传空字符串", "传空"],
-}
+GOLDEN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo", "golden_cases.json")
 
 
 def _norm(s):
-    return re.sub(r"\s+", "", s.lower())
+    return re.sub(r"\s+", "", str(s).lower())
 
 
-def evaluate(cases, golden):
-    covered, missing = {}, []
-    case_blob = [_norm(c["title"]) for c in cases]
+def _check_rule(actual, rule):
+    """按规则校验单个字段值，返回 (是否通过, 说明)。"""
+    op, expect = rule.get("op"), rule.get("value")
+    if op == "eq":
+        ok = actual == expect
+    elif op == "neq":
+        ok = actual != expect
+    elif op == "regex":
+        ok = bool(re.fullmatch(expect, str(actual)))
+    elif op == "not_regex":
+        ok = not bool(re.fullmatch(expect, str(actual)))
+    elif op == "type":
+        py = {"int": int, "float": float, "str": str, "bool": bool}.get(expect)
+        ok = py is not None and isinstance(actual, py) and not (expect == "int" and isinstance(actual, bool))
+        if expect == "int":
+            ok = isinstance(actual, int) and not isinstance(actual, bool)
+        elif expect == "float":
+            ok = isinstance(actual, float)
+        elif expect == "str":
+            ok = isinstance(actual, str)
+        elif expect == "bool":
+            ok = isinstance(actual, bool)
+    elif op == "nin":
+        ok = actual not in expect
+    elif op == "missing":
+        ok = actual is None
+    elif op == "neq_prefix":
+        ok = not (isinstance(actual, str) and actual.startswith(expect))
+    else:
+        ok = False
+    return ok, "" if ok else "期望 %s %s，实际 %r" % (op, expect, actual)
+
+
+def _match_case(case, point):
+    """判断一个用例是否真正覆盖某测试点，返回 (是否覆盖, 失败原因列表)。"""
+    reasons = []
+    # 维度1：标题关键词
+    title = _norm(case.get("title", ""))
+    if not any(_norm(k) in title for k in point["title_keywords"]):
+        reasons.append("标题未命中关键词")
+    # 维度2：入参规则
+    for field, rule in point.get("param_rules", {}).items():
+        ok, why = _check_rule(case.get("params", {}).get(field), rule)
+        if not ok:
+            reasons.append("入参 %s %s" % (field, why))
+    # 维度2b：请求头规则
+    headers = case.get("headers", {})
+    for field, rule in point.get("header_rules", {}).items():
+        ok, why = _check_rule(headers.get(field), rule)
+        if not ok:
+            reasons.append("请求头 %s %s" % (field, why))
+    # 维度3：期望业务码
+    if case.get("expect_code") != point["expect_code"]:
+        reasons.append("期望code应为%s实际%s" % (point["expect_code"], case.get("expect_code")))
+    return len(reasons) == 0, reasons
+
+
+def load_golden(path=GOLDEN_PATH):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return data["points"]
+
+
+def evaluate(cases, golden=None):
+    """golden: 结构化测试点列表(默认从 demo/golden_cases.json 读取)。"""
+    if golden is None:
+        golden = load_golden()
+    covered, title_only, missing = [], [], []
     for point in golden:
-        hit = None
-        for key, kws in GOLDEN_KEYWORDS.items():
-            if key in point or any(k in _norm(point) for k in kws):
-                hit = key
-                break
-        if hit is None:
+        # 找出标题命中的候选用例
+        title_hits = [c for c in cases
+                      if any(_norm(k) in _norm(c.get("title", "")) for k in point["title_keywords"])]
+        if not title_hits:
+            missing.append({"id": point["id"], "title": point["title"], "reason": "无用例标题命中"})
             continue
-        if any(any(kw in t for kw in GOLDEN_KEYWORDS[hit]) for t in case_blob):
-            covered[point] = hit
+        # 在候选中找三者全部满足的用例
+        full = [c for c in title_hits if _match_case(c, point)[0]]
+        if full:
+            covered.append({"id": point["id"], "title": point["title"], "case": full[0]["id"]})
         else:
-            missing.append(point)
-    rate = len(covered) / max(len(golden), 1) * 100
-    # 冗余用例: 未命中任何金标准测试点的用例数(需人工评审确认是否保留)
-    hit_flags = []
-    for c in cases:
-        t = _norm(c["title"])
-        hit = any(any(kw in t for kw in kws) for kws in GOLDEN_KEYWORDS.values())
-        hit_flags.append(hit)
+            # 标题对但入参/期望错 -> 伪覆盖（旧评测会误判为覆盖）
+            reasons = _match_case(title_hits[0], point)[1]
+            title_only.append({"id": point["id"], "title": point["title"],
+                               "case": title_hits[0]["id"], "reasons": reasons})
+    total = len(golden)
+    rate = round(len(covered) / max(total, 1) * 100, 1)
+    # 冗余用例：未命中任何金标准的用例数
+    hit_ids = {x["case"] for x in covered} | {x["case"] for x in title_only}
+    redundant = [c["id"] for c in cases if c["id"] not in hit_ids]
     return {
-        "golden_total": len(golden),
+        "golden_total": total,
         "covered": len(covered),
-        "coverage_rate": round(rate, 1),
+        "covered_list": covered,
+        "title_only": title_only,
         "missing": missing,
-        "redundant_cases": sum(1 for h in hit_flags if not h),
+        "coverage_rate": rate,
+        "redundant_cases": len(redundant),
+        "redundant_ids": redundant,
+        "old_style_rate": round((len(covered) + len(title_only)) / max(total, 1) * 100, 1),
     }
 
 
 def render_report(metrics, total_cases):
     lines = [
-        "# AI 用例生成质量评测报告", "",
+        "# AI 用例生成质量评测报告（三维度严格评测）", "",
+        "> 评测标准：一个测试点只有在 **标题命中 + 入参符合规则 + 期望业务码正确** 三者同时满足时才算真正覆盖。", "",
         f"- 金标准测试点总数：**{metrics['golden_total']}** 条",
         f"- AI 用例总数：**{total_cases}** 条",
-        f"- 测试点覆盖率：**{metrics['coverage_rate']}%**（{metrics['covered']}/{metrics['golden_total']}）",
-        f"- 冗余用例：{metrics.get('redundant_cases', 0)} 条（未命中金标准，需人工评审取舍）",
-        "",
+        f"- 严格覆盖率：**{metrics['coverage_rate']}%**（{metrics['covered']}/{metrics['golden_total']}）",
+        f"- 旧式覆盖率（仅看标题）：{metrics['old_style_rate']}%",
+        f"- 伪覆盖用例：{len(metrics['title_only'])} 条（标题对但入参/期望错）",
+        f"- 冗余用例：{metrics['redundant_cases']} 条", "",
     ]
-    if metrics["missing"]:
-        lines.append("## 未覆盖的测试点")
-        lines += [f"- {p}" for p in metrics["missing"]]
+    if metrics["title_only"]:
+        lines += ["## ⚠️ 伪覆盖用例（旧评测会误判为通过）", "",
+                  "| 测试点 | 用例 | 未通过原因 |", "|---|---|---|"]
+        for x in metrics["title_only"]:
+            lines.append("| %s %s | %s | %s |" % (x["id"], x["title"], x["case"], "；".join(x["reasons"])))
         lines.append("")
+    if metrics["missing"]:
+        lines += ["## 未覆盖的测试点", ""]
+        lines += ["- %s %s（%s）" % (x["id"], x["title"], x["reason"]) for x in metrics["missing"]]
+        lines.append("")
+    if metrics["redundant_ids"]:
+        lines += ["## 冗余用例（未命中任何金标准）", "",
+                  "- " + "、".join(metrics["redundant_ids"]), ""]
     lines += ["## 评测说明", "",
-              "- 金标准来自人工评审确认的测试点清单（等价类+边界值方法沉淀）；",
-              "- 覆盖率反映 AI 用例对既定测试设计的还原度，冗余用例由人工评审剔除；",
+              "- 金标准为人工评审确认的结构化清单（demo/golden_cases.json），含标题关键词、入参规则、期望业务码；",
+              "- 支持操作符：eq/neq/regex/not_regex/type/nin/missing/neq_prefix，可表达边界值、枚举、类型、格式等各类校验；",
+              "- 严格评测能识别'标题写对但参数错误'的伪覆盖，比仅比对标题更接近真实用例质量；",
               "- 该评测可随模型/Prompt 变更反复执行，形成 Prompt 回归评测闭环。", ""]
     return "\n".join(lines)
