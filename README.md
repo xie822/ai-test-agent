@@ -9,7 +9,7 @@
 ## 一条命令跑通全链路
 
 ```bash
-pip install requests pytest
+pip install -r requirements.txt
 python main.py
 ```
 
@@ -23,7 +23,7 @@ python main.py
 [4/7] AI 根因分析: 定位服务端缺陷 1 个 + 需求语义歧义 1 处 -> reports/failure_analysis.md
 [5/7] 用例质量评测: 金标准覆盖率 100.0% (18/18) -> reports/eval_report.md
 [6/7] 汇总报告: reports/summary.md (通过率 88.9%)
-[7/7] 历史趋势: 已累计 N 次运行记录 -> reports/history.json
+[7/7] 历史趋势: 追加本次运行记录 -> reports/history.json
 ```
 
 接入真实大模型（任选其一，OpenAI 兼容协议）：
