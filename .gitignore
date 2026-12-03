@@ -14,3 +14,7 @@ reports/allure-results/
 
 # 本地上传指南(非项目文件, 不进仓库)
 GITHUB_UPLOAD.md
+
+# 运行中间产物(含本机环境信息, 不进仓库)
+reports/junit.xml
+reports/pytest_output.txt
